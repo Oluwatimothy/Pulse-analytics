@@ -1,17 +1,17 @@
 # ADR-0002: Decouple collection from event processing
 
-- **Status:** Proposed; owner approval required
+- **Status:** Accepted
 - **Date:** 2026-10-30
 
 ## Context
 
 Browser collection traffic can arrive in bursts. Performing database aggregation synchronously in each HTTP request would couple visitor-facing latency to database work and processing cost.
 
-## Decision proposal
+## Decision
 
 The collection API validates the event and durably hands it to a queue. A successful collection response is returned only after the queue confirms the handoff. Worker processes consume messages asynchronously and update durable analytics state.
 
-Amazon SQS Standard is the leading AWS candidate because it is managed and fits independent asynchronous consumers. It provides at-least-once delivery and does not promise strict ordering. The consumer must therefore be idempotent. The local development queue adapter remains an explicit Phase 0 decision.
+Amazon SQS Standard is the leading AWS candidate because it is managed and fits independent asynchronous consumers. It provides at-least-once delivery and does not promise strict ordering. The consumer must therefore be idempotent. Local development uses ElasticMQ's SQS-compatible API through Docker Compose, with real AWS SQS integration tests required before launch.
 
 ## Consequences
 
