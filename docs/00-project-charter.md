@@ -1,4 +1,4 @@
-# Pulse — Project Charter
+\n> **Baseline authority:** This document began as a proposal. The owner-approved decisions in [the approved baseline](07-approved-product-and-technical-baseline.md) and accepted ADRs take precedence wherever this draft conflicts with them.\n# Pulse — Project Charter
 
 - **Product name:** Pulse (working name; branding is not final)
 - **Repository:** `Oluwatimothy/Pulse-analytics`
