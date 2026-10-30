@@ -24,6 +24,6 @@ The approved product and technical baseline in [docs/07-approved-product-and-tec
 | [ADR-0007](ADR-0007-authentication-and-sessions.md) | Spring Security with server-side sessions | Accepted |
 | [ADR-0008](ADR-0008-tracker-identity-and-privacy.md) | First-party pseudonymous visitor identifier | Accepted |
 | [ADR-0009](ADR-0009-event-retention-and-aggregates.md) | Short raw-event retention and longer aggregates | Accepted |
-| [ADR-0010](ADR-0010-sqs-and-local-emulator.md) | SQS Standard in AWS; ElasticMQ locally | Accepted |
+| [ADR-0010](ADR-0010-sqs-and-local-emulator.md) | SQS Standard in AWS; ElasticMQ locally | Accepted |\n| [ADR-0011](ADR-0011-toolchain-and-repository-layout.md) | Toolchain and repository layout | Accepted |
 
 When a decision changes, create a new ADR and mark the old one superseded. Do not silently rewrite decision history.
