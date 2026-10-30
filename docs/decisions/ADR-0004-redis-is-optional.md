@@ -1,13 +1,13 @@
 # ADR-0004: Redis is optional, not a day-one dependency
 
-- **Status:** Proposed; owner approval required
+- **Status:** Accepted
 - **Date:** 2026-10-30
 
 ## Context
 
 Redis could support short-lived counters, caching, rate limiting, or ephemeral coordination. However, each additional stateful dependency adds cost, operational work, failure modes, and consistency questions.
 
-## Decision proposal
+## Decision
 
 Do not require Redis for the first vertical slice. Begin with PostgreSQL and the queue. Introduce Redis only when a specific workload demonstrates a need that cannot be met acceptably with the existing design.
 
