@@ -1,13 +1,13 @@
 # ADR-0003: Use PostgreSQL as the initial system of record
 
-- **Status:** Proposed; owner approval required
+- **Status:** Accepted
 - **Date:** 2026-10-30
 
 ## Context
 
 Pulse needs durable account, website, configuration, and analytics data with relational ownership constraints and transactional updates for idempotent processing.
 
-## Decision proposal
+## Decision
 
 Use PostgreSQL as the initial durable system of record. Keep account/property ownership and durable analytics state in PostgreSQL. Select raw-event retention versus aggregate-only persistence during Phase 0; do not assume that every event must be retained forever.
 
