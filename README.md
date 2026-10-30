@@ -1,58 +1,59 @@
 # Pulse
 
-**Pulse** is a proposed first-party website analytics SaaS. Website owners register a property, install a Pulse tracking integration on a website they own or are authorised to administer, and view analytics collected from that integration.
+**Pulse** is a first-party website analytics SaaS. Website owners register a property, install a Pulse tracking integration on a website they own or are authorised to administer, and view analytics collected from that integration.
 
-> **Project status:** Architecture and product baseline drafted. No application code has been started. The documents under `docs/` are proposals awaiting explicit owner approval; they are not blanket authorisation to implement every proposed component.
+> **Project status:** Product and technical baseline approved. No application code has been started. The approved baseline is documented in [docs/07-approved-product-and-technical-baseline.md](docs/07-approved-product-and-technical-baseline.md).
 
 ## Product boundary
 
-Pulse only measures activity on websites that have deliberately installed its tracker, SDK, or an authorised event integration. It cannot inspect private analytics or visitor activity on arbitrary third-party websites.
+Pulse measures activity only on websites that have deliberately installed its tracker. It cannot inspect private analytics or visitor activity on arbitrary third-party websites.
 
-## Current direction
+## Approved technical direction
 
-The current architecture proposal is intentionally conservative:
-
-- Java + Spring Boot backend, organised initially as a modular monolith.
+- Java + Spring Boot backend, initially a modular monolith.
 - React + TypeScript dashboard.
-- PostgreSQL as the initial durable system of record.
-- Asynchronous event processing through a queue; Amazon SQS is the leading AWS candidate.
-- AWS ECS on Fargate is the initial container-runtime candidate.
-- Redis, Kafka, ClickHouse, Kubernetes, and microservices are not assumed to be day-one requirements.
+- PostgreSQL as the durable system of record.
+- Asynchronous event processing through Amazon SQS Standard in AWS.
+- ElasticMQ for local SQS-compatible development.
+- Amazon ECS on AWS Fargate as the initial AWS container runtime.
+- Redis, Kafka, ClickHouse, Kubernetes, and microservices are not MVP dependencies.
 
-These are proposals. See the architecture decision records and obtain owner approval before implementation choices are treated as final.
+See the approved baseline and ADRs for details and consequences.
 
 ## Documentation map
 
 | Document | Purpose |
 |---|---|
 | [Project charter](docs/00-project-charter.md) | Product purpose, boundaries, principles, governance |
-| [Product requirements](docs/01-product-requirements.md) | Users, journeys, MVP scope, metric definitions, acceptance criteria |
+| [Product requirements](docs/01-product-requirements.md) | Users, journeys, MVP scope, metrics, acceptance criteria |
 | [Functional and non-functional requirements](docs/02-requirements.md) | Testable behaviour, security, reliability, performance, operations |
-| [System architecture](docs/03-system-architecture.md) | Components, event flow, deployment candidate, failure handling, scaling |
-| [Logical data model](docs/04-data-model.md) | Entities, relationships, constraints, unresolved data decisions |
-| [API contract outline](docs/05-api-contracts.md) | API groups, candidate event envelope, error and retry behaviour |
+| [System architecture](docs/03-system-architecture.md) | Components, event flow, deployment, failure handling, scaling |
+| [Logical data model](docs/04-data-model.md) | Entities, relationships, constraints |
+| [API contract outline](docs/05-api-contracts.md) | API groups, event envelope, errors, retry behaviour |
 | [Delivery roadmap](docs/06-delivery-roadmap.md) | Phased implementation sequence and exit gates |
+| [Approved baseline](docs/07-approved-product-and-technical-baseline.md) | Authoritative initial product and technical decisions |
 | [Architecture Decision Records](docs/decisions/README.md) | Decision history and current status |
 | [Claude implementation guardrails](CLAUDE.md) | Instructions for scoped implementation and review |
 
+Where an earlier draft conflicts with the approved baseline, the approved baseline and accepted ADRs take precedence. Conflicts must be corrected before the affected implementation task begins.
+
 ## How we will work
 
-1. The owner reviews and approves product scope and material architecture decisions.
-2. Unresolved decisions are settled and recorded before they affect implementation.
-3. Claude implements one explicitly approved, bounded task at a time.
-4. Each task includes acceptance criteria and tests.
-5. Changes are reviewed against the requirements, security boundaries, tests, and architecture.
-6. Documentation and ADRs are updated when approved decisions change.
-7. Performance claims are made only from reproducible measurements.
+1. Product owner and architecture review establish the scope and decisions.
+2. Claude implements one explicitly authorised, bounded task at a time.
+3. Each task has acceptance criteria and tests.
+4. The implementation is reviewed against the requirements, security boundaries, tests, and architecture.
+5. Documentation and ADRs are updated when approved decisions change.
+6. Performance claims are made only from reproducible measurements.
 
 ## Repository rules
 
-- No application code until the owner approves the relevant specifications and first implementation task.
+- No application code until the owner authorises the first implementation task.
 - No unapproved infrastructure or paid services.
 - No secrets or credentials in source control.
-- No ChatGPT contributor attribution, co-author trailers, or assistant identity in project credits.
-- The owner is the final decision-maker for scope and architecture.
+- No ChatGPT contributor attribution, co-author trailers, maintainer credit, or assistant identity in project credits.
+- The repository owner is the final decision-maker.
 
-## First milestone
+## Current milestone
 
-Complete the architecture review and resolve the open decisions listed in the project documents. The next implementation milestone begins only after that review is approved.
+Architecture baseline approved. Next: finalise the machine-readable API/event contract and physical database design. Implementation starts only after those artefacts are reviewed and the owner explicitly authorises the first bounded task.
