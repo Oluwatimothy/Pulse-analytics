@@ -31,7 +31,7 @@ See the approved baseline and ADRs for details and consequences.
 | [Logical data model](docs/04-data-model.md) | Entities, relationships, constraints |
 | [API contract outline](docs/05-api-contracts.md) | API groups, event envelope, errors, retry behaviour |
 | [Delivery roadmap](docs/06-delivery-roadmap.md) | Phased implementation sequence and exit gates |
-| [Approved baseline](docs/07-approved-product-and-technical-baseline.md) | Authoritative initial product and technical decisions |\n| [Physical data model](docs/08-physical-data-model.md) | PostgreSQL tables, keys, transaction boundaries, retention |\n| [OpenAPI contract](api/openapi.yaml) | Machine-readable MVP HTTP API specification |\n| [Event schema](schemas/event-batch-v1.schema.json) | Version 1 page-view batch JSON Schema |
+| [Approved baseline](docs/07-approved-product-and-technical-baseline.md) | Authoritative initial product and technical decisions |\n| [Physical data model](docs/08-physical-data-model.md) | PostgreSQL tables, keys, transaction boundaries, retention |\n| [Engineering foundation](docs/09-engineering-foundation.md) | Approved toolchain, repository layout, local stack, testing and CI |\n| [OpenAPI contract](api/openapi.yaml) | Machine-readable MVP HTTP API specification |\n| [Event schema](schemas/event-batch-v1.schema.json) | Version 1 page-view batch JSON Schema |
 | [Architecture Decision Records](docs/decisions/README.md) | Decision history and current status |
 | [Claude implementation guardrails](CLAUDE.md) | Instructions for scoped implementation and review |
 
