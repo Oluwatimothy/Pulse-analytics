@@ -1,6 +1,6 @@
 # ADR-0001: Start with a modular monolith
 
-- **Status:** Proposed; owner approval required
+- **Status:** Accepted
 - **Date:** 2026-10-30
 
 ## Context
@@ -9,7 +9,7 @@ Pulse needs account management, website management, event ingestion, event proce
 
 Starting with many networked services would add deployment, observability, security, and data-consistency costs before independent scaling needs are known.
 
-## Decision proposal
+## Decision
 
 Organise the backend as a modular monolith with explicit boundaries and dependency rules. Initially, API and worker responsibilities may run as separate process modes/deployments from the same codebase if that is operationally useful. This does not require separate repositories or microservices.
 
