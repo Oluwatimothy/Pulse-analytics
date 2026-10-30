@@ -1,4 +1,4 @@
-# Pulse — Logical Data Model
+\n> **Baseline authority:** This document began as a proposal. The owner-approved decisions in [the approved baseline](07-approved-product-and-technical-baseline.md) and accepted ADRs take precedence wherever this draft conflicts with them.\n# Pulse — Logical Data Model
 
 - **Status:** Conceptual proposal; not a migration or final physical schema
 - **Version:** 0.1
