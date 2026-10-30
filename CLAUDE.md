@@ -18,10 +18,10 @@ If documents conflict, do not guess. Report the conflict and ask for clarificati
 ## Before writing code
 
 1. Read `README.md`, `CLAUDE.md`, the approved baseline, and relevant files under `docs/`.
-2. Check the status of relevant ADRs.
-3. Identify unresolved decisions that affect the requested task.
-4. If a required decision is unresolved, explain the options and ask the owner instead of silently choosing.
-5. Restate the narrow task, affected modules, acceptance criteria, and tests before implementation.
+2. Read the PostgreSQL design in `docs/08-physical-data-model.md`, the API contract in `api/openapi.yaml`, and the event schema in `schemas/event-batch-v1.schema.json` when the task touches persistence or HTTP/event contracts.\n3. Check the status of relevant ADRs.
+4. Identify unresolved decisions that affect the requested task.
+5. If a required decision is unresolved, explain the options and ask the owner instead of silently choosing.
+6. Restate the narrow task, affected modules, acceptance criteria, and tests before implementation.
 
 ## Implementation rules
 
