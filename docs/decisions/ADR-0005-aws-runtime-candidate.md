@@ -1,15 +1,15 @@
 # ADR-0005: Evaluate ECS on Fargate before EKS
 
-- **Status:** Proposed; owner approval required
+- **Status:** Accepted
 - **Date:** 2026-10-30
 
 ## Context
 
 Pulse needs a way to run the Spring Boot API and background worker in AWS. The project also has a learning objective, but cloud cost and operational complexity must remain controlled.
 
-## Decision proposal
+## Decision
 
-Evaluate Amazon ECS with AWS Fargate as the initial container runtime. Use separate API and worker services so they can scale independently. Use ECR for images and CloudWatch for operational telemetry.
+Use Amazon ECS with AWS Fargate as the initial container runtime, subject to cost review before provisioning. Use separate API and worker services so they can scale independently. Use ECR for images and CloudWatch for operational telemetry.
 
 Do not select EKS for the first deployment unless a concrete Kubernetes requirement or explicit learning objective outweighs its additional operational burden.
 
