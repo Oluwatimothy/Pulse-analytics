@@ -109,7 +109,7 @@ PostgreSQL is the initial system of record.
 - Frontend: React + TypeScript.
 - Durable database: PostgreSQL.
 - Queue: ElasticMQ locally; Amazon SQS Standard in AWS.
-- Local dependencies: Docker Compose.
+- Local dependencies: Docker Compose with PostgreSQL 18.6, ElasticMQ, and Mailpit.\n- Database migrations: Flyway versioned SQL migrations.\n- Approved toolchain, repository layout, testing, and CI standards: [Engineering Foundation](09-engineering-foundation.md), recorded in [ADR-0011](decisions/ADR-0011-toolchain-and-repository-layout.md).
 - AWS target: ECS on Fargate, ECR, SQS, RDS for PostgreSQL, CloudWatch, Application Load Balancer, and static frontend hosting with S3 + CloudFront, subject to cost review.
 - Infrastructure as code: Terraform.
 - CI: GitHub Actions.
@@ -127,6 +127,6 @@ These do not block local implementation:
 
 ## 11. Implementation gate
 
-No application code is authorised by this document alone. The next artefact is a precise, reviewed API/event contract and physical database schema. After those are approved, the owner can authorise Claude to implement the first bounded vertical slice: account registration/session, personal workspace creation, and website property management.
+No application code is authorised by this document alone. The product/API/event contracts, physical PostgreSQL model, and engineering foundation are now documented. The next step is to prepare an empty build skeleton and local development configuration, validate the toolchain on the owner's Apple Silicon Mac, and establish initial CI checks. This remains a separate authorisation gate: do not implement product features until the owner explicitly approves the first bounded vertical slice.
 
 Every implementation task must include acceptance criteria, tests, and a reviewable diff. No assistant contributor/co-author attribution is to be added to this repository.
