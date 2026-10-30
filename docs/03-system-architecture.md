@@ -1,4 +1,4 @@
-# Pulse — System Architecture
+\n> **Baseline authority:** This document began as a proposal. The owner-approved decisions in [the approved baseline](07-approved-product-and-technical-baseline.md) and accepted ADRs take precedence wherever this draft conflicts with them.\n# Pulse — System Architecture
 
 - **Status:** Proposed baseline; owner approval required
 - **Version:** 0.1
