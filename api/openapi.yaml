@@ -60,6 +60,8 @@ paths:
       tags: [Authentication]
       summary: Authenticate and establish a server-side session
       security: []
+      parameters:
+        - $ref: "#/components/parameters/CsrfHeader"
       requestBody:
         required: true
         content:
